@@ -6,19 +6,19 @@
 
 ## 当前状态
 
-- 更新时间：2026-12-07
+- 更新时间：2026-12-22
 - 当前分支基线：`main`
 - 最近验证：后端 `150` 项测试通过，其中 `4` 项外部集成测试跳过；AI `41` 项测试通过；学生端 `2` 项单测通过；三端生产构建通过
-- 线上课程验收入口：[https://zengxiangpeng.xyz/](https://zengxiangpeng.xyz/)
+- 线上课程验收入口：<https://zengxiangpeng.xyz/>
 - 线上路由：学生端 `/repair/student/`，师傅端 `/repair/worker/`，管理端 `/repair/admin/`
 
 ## 在线演示与验收
 
-| 角色 | 入口 | 演示账号 |
-|---|---|---|
-| 学生 | [学生端](https://zengxiangpeng.xyz/repair/student/) | `S001` |
-| 维修师傅 | [师傅端](https://zengxiangpeng.xyz/repair/worker/) | `W0428` |
-| 管理员 | [管理端](https://zengxiangpeng.xyz/repair/admin/) | `A001` |
+| 角色   | 入口                                               | 演示账号    |
+| ---- | ------------------------------------------------ | ------- |
+| 学生   | [学生端](https://zengxiangpeng.xyz/repair/student/) | `S001`  |
+| 维修师傅 | [师傅端](https://zengxiangpeng.xyz/repair/worker/)  | `W0428` |
+| 管理员  | [管理端](https://zengxiangpeng.xyz/repair/admin/)   | `A001`  |
 
 课程验收账号、统一演示口令和操作步骤集中在 [网站使用指南](new-docs/网站使用指南.md)。首页目前也公开展示演示账号和口令。正式公开运营前必须移除公开凭据并轮换账号密码。
 
@@ -63,16 +63,16 @@
 
 ## 技术架构
 
-| 模块 | 技术 | 目录 | 默认地址 |
-|---|---|---|---|
-| 统一入口页 | HTML/CSS | `portal/` | 由线上站点根路径提供 |
-| 学生端 | Vue 3 + Vite | `app/student-web/` | `http://localhost:5173/student/` |
-| 师傅端 | Vue 3 + Vite | `app/worker-web/` | `http://localhost:5174/worker/` |
-| 管理端 | Vue 3 + Vite | `app/admin-web/` | `http://localhost:5175/admin/` |
-| 后端 | Java 17 + Spring Boot 4 + MyBatis-Plus | `app/server/` | `http://127.0.0.1:8082` |
-| AI 服务 | Python + FastAPI | `app/ai/` | `http://127.0.0.1:8001` |
-| 数据库 | MySQL 8 | `app/server/src/main/resources/db/` | 由环境变量配置 |
-| 部署 | Docker Compose + Nginx | `deploy/` | 见部署说明 |
+| 模块    | 技术                                     | 目录                                  | 默认地址                             |
+| ----- | -------------------------------------- | ----------------------------------- | -------------------------------- |
+| 统一入口页 | HTML/CSS                               | `portal/`                           | 由线上站点根路径提供                       |
+| 学生端   | Vue 3 + Vite                           | `app/student-web/`                  | `http://localhost:5173/student/` |
+| 师傅端   | Vue 3 + Vite                           | `app/worker-web/`                   | `http://localhost:5174/worker/`  |
+| 管理端   | Vue 3 + Vite                           | `app/admin-web/`                    | `http://localhost:5175/admin/`   |
+| 后端    | Java 17 + Spring Boot 4 + MyBatis-Plus | `app/server/`                       | `http://127.0.0.1:8082`          |
+| AI 服务 | Python + FastAPI                       | `app/ai/`                           | `http://127.0.0.1:8001`          |
+| 数据库   | MySQL 8                                | `app/server/src/main/resources/db/` | 由环境变量配置                          |
+| 部署    | Docker Compose + Nginx                 | `deploy/`                           | 见部署说明                            |
 
 ## 本地启动
 
@@ -168,23 +168,23 @@ npm run dev
 
 ## 常用环境变量
 
-| 变量 | 作用 | 默认值 |
-|---|---|---|
-| `SERVER_PORT` | 后端端口 | `8082` |
-| `AI_PORT` | AI 服务端口 | `8001` |
-| `STUDENT_WEB_PORT` | 学生端端口 | `5173` |
-| `WORKER_WEB_PORT` | 师傅端端口 | `5174` |
-| `ADMIN_WEB_PORT` | 管理端端口 | `5175` |
-| `DORM_API_PROXY` | 前端 API 代理目标 | `http://127.0.0.1:8082` |
-| `DB_HOST` / `DB_PORT` | MySQL 地址 | `127.0.0.1:3306` |
-| `DB_NAME` / `DB_USER` / `DB_PASSWORD` | 数据库连接 | 按本地环境设置 |
-| `AI_MODE` | `rules` 或 `llm` | `rules` |
-| `AI_BASE_URL` | OpenAI 兼容接口 | `https://api.agnes-ai.cn/v1` |
-| `AI_MODEL` | 模型名称 | `agnes-3.0-flash` |
-| `AI_TIMEOUT_S` | AI 服务调用超时 | `20` |
-| `AI_REVIEW_ENABLED` | 是否启用后台 AI 复核 | `true` |
-| `AI_RISK_REVIEW_WRITE_ENABLED` | 是否写入 AI 风险复核队列 | `true` |
-| `APP_DEMO` | 演示时钟与演示接口 | `false` |
+| 变量                                    | 作用              | 默认值                          |
+| ------------------------------------- | --------------- | ---------------------------- |
+| `SERVER_PORT`                         | 后端端口            | `8082`                       |
+| `AI_PORT`                             | AI 服务端口         | `8001`                       |
+| `STUDENT_WEB_PORT`                    | 学生端端口           | `5173`                       |
+| `WORKER_WEB_PORT`                     | 师傅端端口           | `5174`                       |
+| `ADMIN_WEB_PORT`                      | 管理端端口           | `5175`                       |
+| `DORM_API_PROXY`                      | 前端 API 代理目标     | `http://127.0.0.1:8082`      |
+| `DB_HOST` / `DB_PORT`                 | MySQL 地址        | `127.0.0.1:3306`             |
+| `DB_NAME` / `DB_USER` / `DB_PASSWORD` | 数据库连接           | 按本地环境设置                      |
+| `AI_MODE`                             | `rules` 或 `llm` | `rules`                      |
+| `AI_BASE_URL`                         | OpenAI 兼容接口     | `https://api.agnes-ai.cn/v1` |
+| `AI_MODEL`                            | 模型名称            | `agnes-3.0-flash`            |
+| `AI_TIMEOUT_S`                        | AI 服务调用超时       | `20`                         |
+| `AI_REVIEW_ENABLED`                   | 是否启用后台 AI 复核    | `true`                       |
+| `AI_RISK_REVIEW_WRITE_ENABLED`        | 是否写入 AI 风险复核队列  | `true`                       |
+| `APP_DEMO`                            | 演示时钟与演示接口       | `false`                      |
 
 ## 验证与测试
 
